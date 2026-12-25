@@ -15,10 +15,7 @@ export default function App() {
     e.preventDefault();
     if (!message.trim()) return;
 
-    setMessages(prev => [
-      ...prev,
-      { role: 'user', text: message }
-    ]);
+    setMessages(prev => [...prev, { role: 'user', text: message }]);
     setMessage('');
   }
 
@@ -34,8 +31,7 @@ export default function App() {
             </button>
           </div>
 
-          <button className="new-chat"
-            onClick={() => setMessages([])}>
+          <button className="new-chat" onClick={() => setMessages([])}>
             <Plus size={18} /> New chat
           </button>
 
@@ -110,13 +106,10 @@ export default function App() {
               {messages.map((item, index) => (
                 <div className="message" key={index}>
                   <div className="message-icon">
-                    {item.role === 'user' ?
-                      <User size={18} /> : <Bot size={18} />}
+                    <User size={18} />
                   </div>
                   <div className="message-content">
-                    <strong>
-                      {item.role === 'user' ? 'You' : 'ORYN AI'}
-                    </strong>
+                    <strong>You</strong>
                     <p>{item.text}</p>
                   </div>
                 </div>
